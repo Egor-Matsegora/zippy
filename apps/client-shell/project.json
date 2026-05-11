@@ -1,0 +1,19 @@
+{
+  "name": "client-shell",
+  "sourceRoot": "apps/client-shell",
+  "projectType": "application",
+  "targets": {
+    "serve": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "cd apps/client-shell && npm run dev"
+      }
+    },
+    "build": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "cd apps/client-shell && npm run build"
+      }
+    }
+  }
+}

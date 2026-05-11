@@ -1,0 +1,8 @@
+{
+  "name": "@zippy-platform/admin-shell-e2e",
+  "version": "0.0.1",
+  "private": true,
+  "nx": {
+    "name": "admin-shell-e2e"
+  }
+}
