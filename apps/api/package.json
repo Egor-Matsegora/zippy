@@ -6,6 +6,7 @@
     "name": "api",
     "targets": {
       "build": {
+        "dependsOn": ["prisma:build"],
         "executor": "nx:run-commands",
         "options": {
           "command": "webpack-cli build",
@@ -84,6 +85,7 @@
     }
   },
   "dependencies": {
+    "@zippy/prisma": "*",
     "@nestjs/common": "^11.0.0",
     "@nestjs/core": "^11.0.0",
     "@nestjs/platform-express": "^11.0.0",

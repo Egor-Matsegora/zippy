@@ -1,0 +1,13 @@
+{
+  "name": "@zippy/prisma",
+  "version": "0.0.1",
+  "private": true,
+  "type": "commonjs",
+  "dependencies": {
+    "@nestjs/common": "^11.0.0",
+    "tslib": "^2.3.0"
+  },
+  "peerDependencies": {
+    "@prisma/client": ">=6.0.0"
+  }
+}
