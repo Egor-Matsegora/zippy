@@ -1,0 +1,22 @@
+services:
+  db:
+    image: postgres:16
+    container_name: zippy-db
+    restart: always
+    environment:
+      POSTGRES_USER: zippy
+      POSTGRES_PASSWORD: zippy
+      POSTGRES_DB: zippy
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U zippy -d zippy"]
+      interval: 3s
+      timeout: 5s
+      retries: 10
+      start_period: 5s
+
+volumes:
+  pgdata:
