@@ -1,9 +1,9 @@
 {
   "extends": "../../tsconfig.base.json",
   "compilerOptions": {
-    "outDir": "dist",
+    "outDir": "../../dist/out-tsc/apps-api",
     "types": ["node"],
-    "tsBuildInfoFile": "dist/tsconfig.app.tsbuildinfo",
+    "tsBuildInfoFile": "../../dist/out-tsc/apps-api/tsconfig.app.tsbuildinfo",
     "experimentalDecorators": true,
     "emitDecoratorMetadata": true,
     "target": "es2021"
@@ -11,7 +11,7 @@
   "include": ["src/**/*.ts"],
   "exclude": [
     "out-tsc",
-    "dist",
+    "../../dist/out-tsc/apps-api",
     "jest.config.ts",
     "jest.config.cts",
     "src/**/*.spec.ts",

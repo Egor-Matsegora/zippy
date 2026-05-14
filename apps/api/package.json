@@ -8,6 +8,7 @@
       "build": {
         "dependsOn": ["prisma:build"],
         "executor": "nx:run-commands",
+        "outputs": ["{workspaceRoot}/dist/apps/api"],
         "options": {
           "command": "webpack-cli build",
           "args": [
@@ -30,11 +31,12 @@
         "cache": true,
         "executor": "@nx/js:prune-lockfile",
         "outputs": [
-          "{workspaceRoot}/apps/api/dist/package.json",
-          "{workspaceRoot}/apps/api/dist/package-lock.json"
+          "{workspaceRoot}/dist/apps/api/package.json",
+          "{workspaceRoot}/dist/apps/api/package-lock.json"
         ],
         "options": {
-          "buildTarget": "build"
+          "buildTarget": "build",
+          "outputPath": "dist/apps/api"
         }
       },
       "copy-workspace-modules": {
@@ -43,11 +45,12 @@
         ],
         "cache": true,
         "outputs": [
-          "{workspaceRoot}/apps/api/dist/workspace_modules"
+          "{workspaceRoot}/dist/apps/api/workspace_modules"
         ],
         "executor": "@nx/js:copy-workspace-modules",
         "options": {
-          "buildTarget": "build"
+          "buildTarget": "build",
+          "outputPath": "dist/apps/api"
         }
       },
       "prune": {
