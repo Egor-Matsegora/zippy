@@ -1,3 +1,6 @@
+include:
+  - path: compose.postgres.yml
+
 services:
   api:
     build:
@@ -5,15 +8,11 @@ services:
       dockerfile: docker/api.Dockerfile
     ports:
       - "3000:3000"
+    environment:
+      DATABASE_URL: postgresql://zippy:zippy@db:5432/zippy
     depends_on:
-      - db
-
-  db:
-    image: postgres:16
-    ports:
-      - "5432:5432"
-    volumes:
-      - pgdata:/var/lib/postgresql/data
+      db:
+        condition: service_healthy
 
   admin:
     build:
@@ -28,6 +27,3 @@ services:
       dockerfile: docker/client.Dockerfile
     ports:
       - "3001:3000"
-
-volumes:
-  pgdata:

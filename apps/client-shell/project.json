@@ -11,6 +11,7 @@
     },
     "build": {
       "executor": "nx:run-commands",
+      "outputs": ["{workspaceRoot}/dist/apps/client-shell"],
       "options": {
         "command": "cd apps/client-shell && npm run build"
       }
